@@ -1,0 +1,171 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title>Riwayat Peminjaman</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="ion-text-center ion-padding">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Memuat riwayat...</p>
+  </div>
+
+  <!-- Pull to Refresh -->
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Riwayat Cards -->
+  <ion-card *ngFor="let r of riwayatPinjam" [class.late]="r.status === 'Terlambat'">
+    <ion-card-header>
+      <ion-card-title>{{ r.judul }}</ion-card-title>
+      <ion-card-subtitle>{{ r.penulis }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p><b>Peminjam:</b> {{ r.nama_peminjam }}</p>
+      <p><b>Tanggal Pinjam:</b> {{ formatDate(r.tanggal_pinjam) }}</p>
+
+      <p *ngIf="r.tanggal_jatuh_tempo && r.status === 'Dipinjam'">
+        <b>Jatuh Tempo:</b> {{ formatDate(r.tanggal_jatuh_tempo) }}
+      </p>
+
+      <p *ngIf="r.tanggal_kembali">
+        <b>Tanggal Kembali:</b> {{ formatDate(r.tanggal_kembali) }}
+      </p>
+
+      <!-- Denda Display -->
+      <p *ngIf="r.denda && r.denda > 0" class="denda-text">
+        <b>Denda:</b> <span class="denda-amount">Rp {{ formatNumber(r.denda) }}</span>
+        <span *ngIf="r.hari_terlambat && r.hari_terlambat > 0" class="late-days">
+          ({{ r.hari_terlambat }} hari terlambat)
+        </span>
+      </p>
+
+      <ion-badge [color]="getBadgeColor(r.status)">
+        {{ r.status }}
+      </ion-badge>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <ion-button size="small" fill="outline" (click)="showDetail(r)">
+          <ion-icon slot="start" name="information-circle-outline"></ion-icon>
+          Detail
+        </ion-button>
+
+        <ion-button *ngIf="r.status === 'Dipinjam'" size="small" color="success" (click)="returnBook(r)">
+          <ion-icon slot="start" name="checkmark-circle-outline"></ion-icon>
+          Kembalikan
+        </ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && riwayatPinjam.length === 0" class="empty-state ion-text-center ion-padding">
+    <ion-icon name="book-outline" size="large" color="medium"></ion-icon>
+    <h3>Belum Ada Riwayat </h3>
+    <p>Riwayat peminjaman Anda akan muncul di sini</p>
+  </div>
+
+</ion-content>
+
+<style>
+  .empty-state {
+    margin-top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .empty-state ion-icon {
+    font-size: 80px;
+    margin-bottom: 1rem;
+  }
+
+  .empty-state h3 {
+    color: var(--ion-color-medium);
+    margin: 1rem 0 0.5rem 0;
+  }
+
+  .empty-state p {
+    color: var(--ion-color-medium);
+  }
+
+  ion-card.late {
+    border-left: 4px solid var(--ion-color-danger);
+  }
+
+  .denda-text {
+    color: var(--ion-color-danger);
+    font-weight: 500;
+  }
+
+  .denda-amount {
+    font-weight: bold;
+    font-size: 1.1em;
+  }
+
+  .late-days {
+    font-size: 0.9em;
+    font-style: italic;
+  }
+
+  .action-buttons {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .action-buttons ion-button {
+    flex: 1;
+    min-width: 120px;
+  }
+</style>
+
+<style>
+  /* Global styles for detail alert */
+  :host ::ng-deep .detail-alert .alert-message {
+    text-align: left !important;
+  }
+
+  :host ::ng-deep .detail-content {
+    padding: 0;
+  }
+
+  :host ::ng-deep .detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  :host ::ng-deep .detail-row:last-child {
+    border-bottom: none;
+  }
+
+  :host ::ng-deep .detail-row .label {
+    font-weight: 600;
+    color: #666;
+  }
+
+  :host ::ng-deep .detail-row .value {
+    font-weight: 500;
+    color: #333;
+    text-align: right;
+  }
+
+  :host ::ng-deep .detail-row.warning .value {
+    color: var(--ion-color-warning);
+  }
+
+  :host ::ng-deep .detail-row.danger .value {
+    color: var(--ion-color-danger);
+    font-weight: 600;
+  }
+
+  :host ::ng-deep .detail-row ion-badge {
+    font-size: 12px;
+  }
+</style>

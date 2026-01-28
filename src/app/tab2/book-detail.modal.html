@@ -1,0 +1,215 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Detail Buku</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="close()" fill="clear" color="light">
+        <ion-icon name="close" slot="start"></ion-icon>
+        Tutup
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Book Cover -->
+  <div class="book-cover">
+    <img [src]="buku.gambar" [alt]="buku.judul" (error)="$event.target.src='assets/images/default-book.jpg'">
+  </div>
+
+  <!-- Title & Author -->
+  <div class="book-header">
+    <h2>{{ buku.judul }}</h2>
+    <p class="author">{{ buku.penulis }}</p>
+
+    <!-- Stock Badge -->
+    <ion-badge [color]="getStockBadgeColor()" class="stock-badge">
+      <ion-icon name="layers-outline"></ion-icon>
+      {{ getStockText() }}
+    </ion-badge>
+  </div>
+
+  <!-- Book Details -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Informasi Buku</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="info-grid">
+        <div class="info-item">
+          <ion-icon name="pricetag-outline"></ion-icon>
+          <div>
+            <span class="label">Kategori</span>
+            <span class="value">{{ buku.nama_kategori || 'N/A' }}</span>
+          </div>
+        </div>
+
+        <div class="info-item" *ngIf="buku.penerbit">
+          <ion-icon name="business-outline"></ion-icon>
+          <div>
+            <span class="label">Penerbit</span>
+            <span class="value">{{ buku.penerbit }}</span>
+          </div>
+        </div>
+
+        <div class="info-item" *ngIf="buku.tahun_terbit">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <div>
+            <span class="label">Tahun Terbit</span>
+            <span class="value">{{ buku.tahun_terbit }}</span>
+          </div>
+        </div>
+
+        <div class="info-item" *ngIf="buku.isbn">
+          <ion-icon name="barcode-outline"></ion-icon>
+          <div>
+            <span class="label">ISBN</span>
+            <span class="value">{{ buku.isbn }}</span>
+          </div>
+        </div>
+
+        <div class="info-item" *ngIf="buku.halaman">
+          <ion-icon name="book-outline"></ion-icon>
+          <div>
+            <span class="label">Halaman</span>
+            <span class="value">{{ buku.halaman }} halaman</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <ion-icon name="language-outline"></ion-icon>
+          <div>
+            <span class="label">Bahasa</span>
+            <span class="value">{{ buku.bahasa || 'Indonesia' }}</span>
+          </div>
+        </div>
+
+        <div class="info-item" *ngIf="buku.rating">
+          <ion-icon name="star" color="warning"></ion-icon>
+          <div>
+            <span class="label">Rating</span>
+            <span class="value">{{ buku.rating }}/5</span>
+          </div>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Description -->
+  <ion-card *ngIf="buku.deskripsi">
+    <ion-card-header>
+      <ion-card-title>Deskripsi</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>{{ buku.deskripsi }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Topics Covered -->
+  <ion-card *ngIf="buku.materi && buku.materi.length > 0">
+    <ion-card-header>
+      <ion-card-title>Materi yang Dibahas</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-chip *ngFor="let m of buku.materi" color="secondary">
+        <ion-label>{{ m }}</ion-label>
+      </ion-chip>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Borrow Button -->
+  <ion-button expand="block" size="large" color="success" [disabled]="!buku.stok || buku.stok <= 0"
+    (click)="borrowBook()" class="borrow-btn">
+    <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+    Pinjam Buku
+  </ion-button>
+
+</ion-content>
+
+<style>
+  .book-cover {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .book-cover img {
+    max-width: 200px;
+    max-height: 300px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .book-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .book-header h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    color: var(--ion-color-primary);
+  }
+
+  .book-header .author {
+    font-size: 16px;
+    color: var(--ion-color-medium);
+    margin: 0 0 12px 0;
+  }
+
+  .stock-badge {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+
+  .stock-badge ion-icon {
+    margin-right: 4px;
+  }
+
+  .info-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .info-item ion-icon {
+    font-size: 24px;
+    color: var(--ion-color-primary);
+    margin-top: 2px;
+  }
+
+  .info-item div {
+    flex: 1;
+  }
+
+  .info-item .label {
+    display: block;
+    font-size: 12px;
+    color: var(--ion-color-medium);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .info-item .value {
+    display: block;
+    font-size: 15px;
+    color: var(--ion-color-dark);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .borrow-btn {
+    margin-top: 24px;
+    margin-bottom: 24px;
+  }
+
+  ion-chip {
+    margin: 4px 4px 4px 0;
+  }
+</style>

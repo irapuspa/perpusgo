@@ -1,0 +1,39 @@
+/* tabs.page.scss */
+
+/* Pastikan tab container dan router outlet memenuhi tinggi layar */
+ion-tabs,
+ion-router-outlet {
+  height: 100%;
+}
+
+/* Opsional: jika ingin menyesuaikan tampilan tab bar */
+ion-tab-bar {
+  --background: var(--ion-color-light);
+  border-top: 1px solid var(--ion-color-medium); /* garis atas tab bar */
+}
+
+/* Tambahan styling padding atau jarak jika diperlukan untuk tampilan bersih */
+ion-content {
+  /* Pastikan ion-content menggunakan full height dan scroll otomatis */
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* Responsive grid jika ingin atur spacing koleksi buku di tab koleksi */
+.stats ion-col {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+:host {
+  display: block;
+  height: 100%;
+}
+
+ion-tabs {
+  height: 100%;
+}
+
+ion-router-outlet {
+  height: 100%;
+}
+

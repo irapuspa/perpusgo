@@ -1,0 +1,58 @@
+<ion-header>
+  <ion-toolbar color="danger">
+    <ion-title>Admin Panel</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- FORM TAMBAH BUKU -->
+  <ion-item>
+    <ion-label position="stacked">Judul Buku</ion-label>
+    <ion-input [(ngModel)]="judul"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Penulis</ion-label>
+    <ion-input [(ngModel)]="penulis"></ion-input>
+  </ion-item>
+
+  <ion-button
+    expand="block"
+    color="primary"
+    class="ion-margin-top"
+    (click)="tambahBuku()">
+    TAMBAH BUKU
+  </ion-button>
+
+  <!-- PEMBATAS -->
+  <hr style="margin: 20px 0;">
+
+  <!-- LIST BUKU -->
+  <ion-list>
+    <ion-item *ngFor="let b of buku; let i = index">
+      <ion-label>
+        <h2>{{ b.judul }}</h2>
+        <p>{{ b.penulis }}</p>
+        <p>Status: {{ b.status }} | Stok: {{ b.stok }}</p>
+      </ion-label>
+
+      <ion-button
+        color="danger"
+        size="small"
+        (click)="hapusBuku(i)">
+        HAPUS
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <!-- LOGOUT (SATU SAJA DI BAWAH) -->
+  <ion-button
+    expand="block"
+    color="medium"
+    class="ion-margin-top"
+    (click)="logout()">
+    LOGOUT
+  </ion-button>
+
+</ion-content>

@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-toolbar color="warning">
+    <ion-title>Koleksi Buku</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- 🔍 SEARCH BAR -->
+  <ion-card class="search-card">
+    <ion-searchbar placeholder="Cari judul buku atau penulis..." [(ngModel)]="searchText" animated="true"
+      debounce="300">
+    </ion-searchbar>
+  </ion-card>
+
+  <!-- 📚 GRID BUKU -->
+  <ion-grid fixed>
+    <ion-row>
+
+      <ion-col size="12" size-sm="6" size-md="4" size-lg="3" *ngFor="let buku of bukuFiltered">
+
+        <ion-card class="book-card">
+
+          <img [src]="buku.gambar"
+            (error)="$event.target.src='https://via.placeholder.com/300x400/6c757d/ffffff?text=No+Image'"
+            class="book-image" alt="{{ buku.judul }}" />
+
+          <ion-card-content>
+            <h3 class="judul">{{ buku.judul }}</h3>
+            <p class="penulis">{{ buku.penulis }}</p>
+
+            <ion-badge [color]="buku.status === 'Tersedia' ? 'success' : 'danger'" class="status">
+              {{ buku.status }}
+            </ion-badge>
+
+            <div class="btn-group">
+              <ion-button size="small" expand="block" color="primary" (click)="openDetail(buku)">
+                Lihat Detail
+              </ion-button>
+
+              <ion-button size="small" expand="block" color="success"
+                [disabled]="buku.stok === 0 || buku.status === 'Dipinjam'" (click)="pinjam(buku)">
+                Pinjam
+              </ion-button>
+
+            </div>
+
+          </ion-card-content>
+        </ion-card>
+
+      </ion-col>
+
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

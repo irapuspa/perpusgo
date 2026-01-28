@@ -1,0 +1,43 @@
+<ion-content fullscreen class="login-bg">
+
+  <div class="login-wrapper">
+
+    <ion-card class="login-card">
+      <ion-card-content>
+
+        <!-- ICON -->
+        <div class="login-icon">
+          <ion-icon name="person-circle-outline"></ion-icon>
+        </div>
+
+        <h2>Login Perpustakaan</h2>
+        <p class="subtitle">
+          Perpustakaan SMA N1 Stabat
+        </p>
+
+        <!-- USERNAME -->
+        <ion-item>
+          <ion-icon name="person-outline" slot="start"></ion-icon>
+          <ion-input placeholder="Username" [(ngModel)]="username">
+          </ion-input>
+        </ion-item>
+
+        <!-- PASSWORD -->
+        <ion-item>
+          <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+          <ion-input type="password" placeholder="Password" [(ngModel)]="password">
+          </ion-input>
+        </ion-item>
+
+        <!-- BUTTON -->
+        <ion-button expand="block" color="primary" class="ion-margin-top" (click)="loginSiswa()">
+          Login Siswa
+        </ion-button>
+
+
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+</ion-content>
