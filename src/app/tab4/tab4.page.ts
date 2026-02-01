@@ -7,10 +7,9 @@ import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-tab4',
-  standalone: true,
-  imports: [IonicModule, CommonModule, FormsModule],
   templateUrl: './tab4.page.html',
-  styleUrls: ['./tab4.page.scss']
+  styleUrls: ['./tab4.page.scss'],
+  standalone: false
 })
 export class Tab4Page {
 

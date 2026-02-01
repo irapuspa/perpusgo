@@ -11,3 +11,16 @@
 @import "@ionic/angular/css/flex-utils.css";
 
 /* ⛔ JANGAN ADA CSS html, body, ion-app */
+
+/* 
+   🔥🔥🔥 FORCE FIX: BLANK SCREEN 🔥🔥🔥 
+   Forces invisible Ionic pages to be visible.
+   This overcomes issues where ionViewDidEnter doesn't fire or transitions get stuck.
+*/
+ion-app.ion-page.ion-page-invisible,
+.ion-page-invisible {
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: flex !important;
+    pointer-events: auto !important;
+}

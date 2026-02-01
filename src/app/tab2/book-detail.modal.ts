@@ -11,8 +11,7 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-book-detail-modal',
   templateUrl: './book-detail.modal.html',
-  standalone: true,
-  imports: [IonicModule, CommonModule]
+  standalone: false
 })
 export class BookDetailModal {
   @Input() buku: any;

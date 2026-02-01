@@ -4,8 +4,7 @@ import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-tabs',
-  standalone: true,
-  imports: [IonicModule, RouterModule],
+  standalone: false,
   templateUrl: './tabs.page.html'
 })
-export class TabsPage {}
+export class TabsPage { }

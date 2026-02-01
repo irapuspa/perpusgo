@@ -5,8 +5,7 @@ import { CommonModule } from '@angular/common';
 @Component({
     selector: 'app-borrowing-detail-modal',
     templateUrl: './borrowing-detail.modal.html',
-    standalone: true,
-    imports: [IonicModule, CommonModule]
+    standalone: false
 })
 export class BorrowingDetailModal {
     @Input() riwayat: any;

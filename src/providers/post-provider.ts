@@ -6,9 +6,9 @@ import { map } from 'rxjs/operators';
 @Injectable()
 export class PostProvider {
   //server: string = 'https://tis1.itbi.ac.id/api/';
-  server: string = 'http://localhost/api/';
+  server: string = 'https://perpusgo.rplbc-23.com/perpustakaan_api';
 
-  constructor(public http: HttpClient) {}
+  constructor(public http: HttpClient) { }
 
   postData(body: any, file: string): Observable<any> {
     let type = 'application/json; charset=utf-8';

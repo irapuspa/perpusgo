@@ -9,9 +9,8 @@ import { BorrowingDetailModal } from './borrowing-detail.modal';
 
 @Component({
   selector: 'app-tab3',
-  standalone: true,
-  imports: [IonicModule, CommonModule],
-  templateUrl: './tab3.page.html'
+  templateUrl: './tab3.page.html',
+  standalone: false
 })
 export class Tab3Page implements OnInit {
   loading = false;

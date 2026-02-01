@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -8,11 +8,11 @@ import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-admin',
-  standalone: true,
-  imports: [IonicModule, CommonModule, FormsModule],
-  templateUrl: './admin.page.html'
+  templateUrl: './admin.page.html',
+  styleUrls: ['./admin.page.scss'],
+  standalone: false
 })
-export class AdminPage {
+export class AdminPage implements OnInit {
 
   judul: string = '';
   penulis: string = '';
@@ -21,7 +21,10 @@ export class AdminPage {
     private bookService: BookService,
     private auth: AuthService,
     private router: Router
-  ) {}
+  ) { }
+
+  ngOnInit() {
+  }
 
   tambahBuku() {
     if (!this.judul || !this.penulis) return;

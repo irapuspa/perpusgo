@@ -6,10 +6,9 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-tab1',
-  standalone: true,
-  imports: [IonicModule, RouterModule, CommonModule],
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss'],
+  standalone: false
 })
 export class Tab1Page implements AfterViewInit, OnInit {
 
@@ -72,5 +71,14 @@ export class Tab1Page implements AfterViewInit, OnInit {
         this[key] = current;
       }
     }, speed);
+  }
+
+  ionViewDidEnter() {
+    console.log('Tab1Page: ionViewDidEnter');
+    // Force remove invisible class if it gets stuck
+    const pages = document.querySelectorAll('.ion-page-invisible');
+    pages.forEach(page => {
+      page.classList.remove('ion-page-invisible');
+    });
   }
 }

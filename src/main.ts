@@ -1,12 +1,8 @@
-import { bootstrapApplication } from '@angular/platform-browser';
-import { AppComponent } from './app/app.component';
-import { provideRouter } from '@angular/router';
-import { routes } from './app/app.routes';
-import { provideIonicAngular } from '@ionic/angular/standalone';
+import { enableProdMode } from '@angular/core';
+import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 
-import { importProvidersFrom } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { provideHttpClient } from '@angular/common/http';
+import { AppModule } from './app/app.module';
+import { environment } from './environments/environment';
 
 import { addIcons } from 'ionicons';
 import {
@@ -23,13 +19,9 @@ addIcons({
   'log-in-outline': logInOutline
 });
 
-bootstrapApplication(AppComponent, {
-  providers: [
-    provideIonicAngular({
-      mode: 'md'
-    }),
-    provideRouter(routes),
-    importProvidersFrom(FormsModule),
-    provideHttpClient()
-  ]
-});
+if (environment.production) {
+  enableProdMode();
+}
+
+platformBrowserDynamic().bootstrapModule(AppModule)
+  .catch(err => console.log(err));

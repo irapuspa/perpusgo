@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost/perpustakaan_api'
+  apiUrl: 'https://perpusgo.rplbc-23.com/perpustakaan_api'
 };
 
 /*
